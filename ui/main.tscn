@@ -1,0 +1,92 @@
+[gd_scene load_steps=9 format=3 uid="uid://dw0e70arhdoea"]
+
+[ext_resource type="Script" path="res://ui/main.gd" id="1_jl376"]
+[ext_resource type="FontFile" uid="uid://dqvyp2ik1kjta" path="res://assets/fonts/dogica_pixel/DogicaPixel.ttf" id="2_f233f"]
+[ext_resource type="Texture2D" path="res://ui/logo.png" id="3_logo"]
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jl376")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1155.0
+offset_bottom = 651.0
+color = Color(0.0823529, 0.0431373, 0.164706, 1)
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+modulate = Color(0.7, 0.62, 1, 0.45)
+position = Vector2(577, 670)
+amount = 70
+lifetime = 12.0
+preprocess = 12.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 1)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 55.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color_ramp = SubResource("fade")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_right = 1154.0
+offset_bottom = 646.0
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Logo" type="TextureRect" parent="CenterContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(513, 135)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "remember everything"
+horizontal_alignment = 1
+theme_type_variation = &"SubtitleLabel"
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="Play" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "New Game"
+theme_type_variation = &"PrimaryButton"
+
+[node name="Load" type="Button" parent="CenterContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Load Game"
+
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

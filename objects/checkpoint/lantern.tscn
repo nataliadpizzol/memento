@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://objects/checkpoint/lantern.gd" id="1_lantern"]
+[ext_resource type="Texture2D" path="res://objects/checkpoint/lantern.png" id="2_lantern"]
+[ext_resource type="AudioStream" path="res://assets/audio/chime.wav" id="3_chime"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lantern"]
+size = Vector2(40, 90)
+
+[node name="Lantern" type="Area2D" groups=["lantern"]]
+z_index = -1
+script = ExtResource("1_lantern")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_lantern")
+offset = Vector2(0, -15)
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -45)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_chime")
+volume_db = -4.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dt8c754h2ofwy"]
+
+[ext_resource type="Script" path="res://objects/prefab/platform.gd" id="1_sp8fd"]
+[ext_resource type="Texture2D" path="res://objects/prefab/platform.png" id="2_1xeor"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqe02"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddsgr"]
+size = Vector2(94, 38)
+
+[node name="Platform" type="StaticBody2D" groups=["destroy", "platform", "shotDestroy"]]
+scale = Vector2(0.8, 0.8)
+physics_material_override = SubResource("PhysicsMaterial_lqe02")
+script = ExtResource("1_sp8fd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ddsgr")
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3.45707e-06, 1.66893e-06)
+scale = Vector2(2, 2)
+texture = ExtResource("2_1xeor")

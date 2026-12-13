@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b74su2ofbblhn"]
+
+[ext_resource type="Script" path="res://objects/reward/reward.gd" id="1_rbgim"]
+
+[node name="Reward" type="Sprite2D"]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_rbgim")
+imgs = Array[String](["res://assets/photos/pieces/c1.PNG", "res://assets/photos/pieces/c2.PNG", "res://assets/photos/pieces/c3.PNG", "res://assets/photos/pieces/c4.PNG", "res://assets/photos/pieces/c5.PNG", "res://assets/photos/pieces/c6.PNG", "res://assets/photos/pieces/c7.PNG", "res://assets/photos/pieces/c8.PNG", "res://assets/photos/pieces/c9.PNG", "res://assets/photos/pieces/c10.PNG", "res://assets/photos/pieces/c11.PNG", "res://assets/photos/pieces/c12.PNG"])

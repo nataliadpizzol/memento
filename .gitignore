@@ -1,0 +1,17 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot editor temp files, macOS junk, builds, local saves
+*.tmp
+.DS_Store
+__MACOSX/
+*.zip
+savegame.bin
+
+# web export, built by GitHub Actions
+build/
+
+# background build: generated from scenes.mjs by build.mjs
+tools/art/pixelcore/project/out/
+tools/art/pixelcore/project/briefs/
+tools/art/pixelcore/project/plans/

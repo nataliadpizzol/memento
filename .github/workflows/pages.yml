@@ -1,0 +1,97 @@
+# Builds the web version of the game with Godot and publishes it to GitHub Pages on every push to main.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8" # keep in step with the editor the project is made in
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      sizes: ${{ steps.files.outputs.sizes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot and its web export template
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+          curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dir"
+          unzip -q -j templates.tpz templates/web_nothreads_release.zip -d "$dir" # only the template this build uses
+          rm godot.zip templates.tpz
+
+      - name: Export the web build
+        run: |
+          ./godot --headless --import
+          mkdir -p build/web
+          ./godot --headless --export-release "Web" build/web/index.html
+          test -f build/web/index.html && test -f build/web/index.pck
+
+      # GitHub Pages once kept serving empty copies of some files (an empty game data file breaks the game),
+      # and deploying the same files again didn't replace them. New names on every deploy mean fresh files,
+      # and also stop browsers from mixing a cached old version with a new one.
+      - name: Give the game files names of their own for this deploy
+        id: files
+        run: |
+          cd build/web
+          name="memento-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for f in index.*; do
+            [ "$f" = index.html ] || mv "$f" "$name.${f#index.}"
+          done
+          sed -i -e "s/\"executable\":\"index\"/\"executable\":\"$name\"/" -e "s/index\./$name./g" index.html
+          grep -q "\"executable\":\"$name\"" index.html
+          echo "sizes=$(stat -c '%n=%s' * | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          ls -l
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      # Fetch every file the way browsers do (plain and compressed) and compare with what was built.
+      - name: Check the live site serves every file whole
+        env:
+          SIZES: ${{ needs.build.outputs.sizes }}
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          sleep 30 # let the new deploy reach GitHub's servers
+          bad=0
+          for pair in $SIZES; do
+            file="${pair%%=*}"; want="${pair#*=}"
+            for enc in identity "gzip, br"; do
+              got=$(curl -sf --compressed -H "Accept-Encoding: $enc" "$SITE$file" | wc -c)
+              if [ "$got" != "$want" ]; then
+                echo "::error::$file ($enc) is $got bytes on the live site, built as $want"
+                bad=1
+              fi
+            done
+          done
+          exit $bad

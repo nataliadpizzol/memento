@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3 uid="uid://y8wohgio1hq0"]
+
+[ext_resource type="FontFile" uid="uid://dqvyp2ik1kjta" path="res://assets/fonts/dogica_pixel/DogicaPixel.ttf" id="1_d0ucv"]
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="1_wupal"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wupal")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 1155.0
+offset_bottom = 651.0
+color = Color(0.0823529, 0.0431373, 0.164706, 1)
+
+[node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer"]
+offset_right = 1154.0
+offset_bottom = 646.0
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Paused"
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Resume"
+theme_type_variation = &"PrimaryButton"
+custom_minimum_size = Vector2(220, 48)
+
+[node name="Restart" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Restart Level"
+
+[node name="SkipTutorial" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Skip Tutorial"
+
+[node name="Settings" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+custom_minimum_size = Vector2(220, 48)
+
+[node name="SaveQuit" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Save and Exit"
+custom_minimum_size = Vector2(220, 48)
+
+[node name="MainMenu" type="Button" parent="CanvasLayer/CenterContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Exit without Saving"
+custom_minimum_size = Vector2(220, 48)
+
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/SkipTutorial" to="." method="_on_skip_tutorial_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/MainMenu" to="." method="_on_quit_without_saving_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer2/VBoxContainer/SaveQuit" to="." method="_on_save_quit_pressed"]
